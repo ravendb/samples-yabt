@@ -31,8 +31,7 @@ public class PredefinedUserApiKeyAuthHandler : AuthenticationHandler<PredefinedU
 	public PredefinedUserApiKeyAuthHandler(IOptionsMonitor<PredefinedUserApiKeyAuthOptions> options,
 	                                       ILoggerFactory logger,
 	                                       UrlEncoder encoder,
-	                                       ISystemClock clock,
-	                                       IOptionsMonitor<AppSettings> settings) : base(options, logger, encoder, clock)
+	                                       IOptionsMonitor<AppSettings> settings) : base(options, logger, encoder)
 	{
 		_apiKeySettings = settings.CurrentValue.UserApiKey;
 	}

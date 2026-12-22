@@ -8,18 +8,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
           
-      - name: Setup .NET Core
-        uses: actions/setup-dotnet@v1
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 8.0.100
+          dotnet-version: 10.0.x
           
       - name: Build
         run: dotnet build tools/Database.Migration/Database.Migration.csproj --configuration Release
 
       - name: Run migration
-        run: dotnet tools/Database.Migration/bin/Release/net8.0/Database.Migration.dll
+        run: dotnet tools/Database.Migration/bin/Release/net10.0/Database.Migration.dll
         env:
           Database__RavenDbUrls__0: ${{secrets.RavenDB_URL}}
           Database__DbName: ${{secrets.RavenDB_DB_Name}}

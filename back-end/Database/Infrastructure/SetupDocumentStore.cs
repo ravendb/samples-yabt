@@ -6,6 +6,7 @@ using Newtonsoft.Json;
 using Raven.Client.Documents;
 using Raven.Client.Documents.Conventions;
 using Raven.Client.Documents.Indexes;
+using Raven.Client.Documents.Session;
 using Raven.Client.Json.Serialization.NewtonsoftJson;
 using Raven.Yabt.Database.Common.Configuration;
 
@@ -18,7 +19,7 @@ public static class SetupDocumentStore
 	/// </summary>
 	public static void PreInitializeDocumentStore(this IDocumentStore store)
 	{
-		store.Conventions.UseOptimisticConcurrency = true;
+		store.Conventions.OptimisticConcurrencyMode = OptimisticConcurrencyMode.Writes;
 
 		// If a property is missing in the DB, default values are assigned during serialization
 		store.Conventions.Serialization = new NewtonsoftJsonSerializationConventions
@@ -53,7 +54,7 @@ public static class SetupDocumentStore
 		{
 			// A public/secure instance of RavenDB requires authentication via certificate
 			if (!string.IsNullOrEmpty(settings.Certificate))
-				store.Certificate = new X509Certificate2(Convert.FromBase64String(settings.Certificate));
+				store.Certificate = X509CertificateLoader.LoadPkcs12(Convert.FromBase64String(settings.Certificate), null);
 				
 			store.PreInitializeDocumentStore();
 				

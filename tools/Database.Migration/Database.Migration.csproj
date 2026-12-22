@@ -9,8 +9,8 @@
     </PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.0" />
-		<PackageReference Include="RavenMigrations" Version="5.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+		<PackageReference Include="RavenMigrations" Version="6.0.2" />
 	</ItemGroup>
 
 	<ItemGroup>

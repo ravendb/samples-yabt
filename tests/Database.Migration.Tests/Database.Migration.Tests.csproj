@@ -9,8 +9,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="RavenMigrations" Version="5.0.1" />
-		<PackageReference Update="RavenDB.TestDriver" Version="7.2.6" />
+		<PackageReference Include="RavenMigrations" Version="6.0.2" />
 	</ItemGroup>
 
 	<ItemGroup>
