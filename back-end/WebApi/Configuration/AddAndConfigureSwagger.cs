@@ -5,7 +5,7 @@ using System.Reflection;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 
 using Raven.Yabt.Domain.Common;
 using Raven.Yabt.WebApi.Authorization.ApiKeyAuth;

@@ -10,7 +10,7 @@
 ![Screenshot](./documentation/screenshot.png)
 
 ## Technologies
-* ASP.NET Core 8
+* ASP.NET Core 10
 * RavenDB 6.0.1
 * Angular 14
 

@@ -9,7 +9,7 @@ Integration tests to ensure the expected behaviour around querying/filtering dat
 ## Technology
 * xUnit, NSubstitute
 * RavenDB.TestDriver
-* .NET 8
+* .NET 10
 
 The tests that work against a real embedded _RavenDB_ database.
 
